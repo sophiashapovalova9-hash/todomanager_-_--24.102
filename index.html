@@ -1,95 +1,129 @@
 <!DOCTYPE html>
 <html lang="ru">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Todo Manager</title>
+    <title>Планер-дневник</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
-
-    <!--Добавляем стили-->
     <style>
+        :root {
+            --ink-black: #071013;
+            --lobster-pink: #EB5160;
+            --rosy-taupe: #B7999C;
+            --silver: #AAAAAA;
+        }
+
         body {
             font-family: 'Inter', system-ui, sans-serif;
+            background-color: var(--silver);
         }
 
         .task-completed {
             text-decoration: line-through;
             opacity: 0.6;
+            color: var(--ink-black);
         }
 
         .filter-btn.active {
-            background-color: #b91043;
+            background-color: var(--lobster-pink);
             color: white;
-            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.25);
+            box-shadow: 0 0 0 3px rgba(235, 81, 96, 0.25);
+        }
+
+        input::placeholder {
+            color: var(--ink-black);
+            opacity: 0.6;
+        }
+
+        input:focus, select:focus {
+            border-color: var(--lobster-pink) !important;
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(235, 81, 96, 0.2);
+        }
+
+        .add-btn-custom {
+            background-color: var(--lobster-pink);
+            transition: background-color 0.2s, transform 0.1s;
+        }
+        .add-btn-custom:hover {
+            background-color: #d43f4e;
         }
     </style>
 </head>
-
-<body class="bg-zinc-950 min-h-screen py-10 text-zinc-200">
-    <div class="max-w-2xl mx-auto bg-zinc-900 rounded-3xl shadow-2xl overflow-hidden border border-zinc-800">
-
-        <div class="bg-black text-white p-8">
-            <h1 class="text-4xl font-bold tracking-tighter">Todo Manager</h1>
+<body class="min-h-screen py-10 flex items-center justify-center" style="background-color: #AAAAAA;">
+    <div class="max-w-2xl w-full mx-auto rounded-3xl shadow-2xl overflow-hidden" style="background-color: white; border: 1px solid var(--rosy-taupe);">
+        <div class="p-8 text-center" style="background-color: var(--ink-black);">
+            <h1 class="text-4xl font-bold tracking-tighter" style="color: white;">Планер-дневник</h1>
         </div>
 
         <div class="p-8">
             <form id="taskForm" class="flex gap-3 mb-8">
-                <!--Поле ввода текста-->
                 <input type="text" id="taskInput"
-                    class="flex-1 bg-zinc-800 border border-zinc-700 rounded-2xl px-6 py-4 focus:outline-none focus:border-[#b91043] text-lg placeholder-zinc-500"
-                    placeholder="Что нужно сделать?" required>
+                       class="flex-1 rounded-2xl px-6 py-4 focus:outline-none text-lg placeholder-gray-600"
+                       style="background-color: white; border: 2px solid var(--rosy-taupe); color: var(--ink-black);"
+                       placeholder="Что нужно сделать?" required>
 
-                <!--Выпадающий список для выбора приоритета задачи-->
                 <select id="prioritySelect"
-                    class="bg-zinc-800 border border-zinc-700 rounded-2xl px-4 py-4 text-zinc-300 focus:outline-none focus:border-[#b91043]">
-                    <option value="low">Low</option>
-                    <option value="medium" selected>Medium</option>
-                    <option value="high">High</option>
+                        class="rounded-2xl px-4 py-4 focus:outline-none"
+                        style="background-color: white; border: 2px solid var(--rosy-taupe); color: var(--ink-black);">
+                    <option value="low" class="text-gray-700">Low</option>
+                    <option value="medium" selected class="text-gray-700">Medium</option>
+                    <option value="high" class="text-gray-700">High</option>
                 </select>
 
-                <!--Кнопка отправки формы-->
                 <button type="submit"
-                    class="bg-[#b91043] hover:bg-[#8c0d33] px-10 rounded-2xl text-white font-medium transition-all active:scale-95">
+                        class="add-btn-custom px-10 rounded-2xl text-white font-medium transition-all active:scale-95"
+                        style="background-color: var(--lobster-pink);">
                     Добавить
                 </button>
             </form>
 
-            <!--Фильтры-->
             <div class="flex gap-2 mb-6" id="filters">
                 <button data-filter="all"
-                    class="filter-btn active px-6 py-3 rounded-2xl text-sm font-medium">Все</button>
+                        class="filter-btn active px-6 py-3 rounded-2xl text-sm font-medium border-2"
+                        style="border-color: var(--lobster-pink); background-color: white; color: var(--ink-black);">
+                    Все
+                </button>
                 <button data-filter="active"
-                    class="filter-btn px-6 py-3 rounded-2xl text-sm font-medium">Активные</button>
+                        class="filter-btn px-6 py-3 rounded-2xl text-sm font-medium border-2"
+                        style="border-color: var(--lobster-pink); background-color: white; color: var(--ink-black);">
+                    Активные
+                </button>
                 <button data-filter="completed"
-                    class="filter-btn px-6 py-3 rounded-2xl text-sm font-medium">Выполненные</button>
+                        class="filter-btn px-6 py-3 rounded-2xl text-sm font-medium border-2"
+                        style="border-color: var(--lobster-pink); background-color: white; color: var(--ink-black);">
+                    Выполненные
+                </button>
             </div>
 
-            <!--Контейнер, куда будут добавляться все элементы задач-->
             <ul id="taskList" class="space-y-3 min-h-[320px]"></ul>
 
             <div class="mt-10 flex justify-between items-center text-sm">
-                <!--Количество выполненных задач-->
-                <span id="stats" class="text-zinc-500 font-medium">0 задач</span>
+                <span id="stats" class="font-medium" style="color: var(--ink-black);">0 задач</span>
 
-                <!--Кнопки для работы с данными-->
                 <div class="flex gap-4">
-                    <!--Кнопка загрузки задач с сервера-->
                     <button id="loadSamples"
-                        class="text-[#2fe967] hover:text-[#30cf5f] font-medium flex items-center gap-2 transition">
+                            class="font-medium flex items-center gap-2 transition"
+                            style="color: var(--lobster-pink);">
                         <i class="fas fa-cloud-download-alt"></i> Загрузить с сервера
                     </button>
-                    <!--Кнопка очистки выполненных задач-->
-                    <button id="clearCompleted" class="text-red-400 hover:text-red-500 font-medium transition">
+                    <button id="clearCompleted"
+                            class="font-medium transition"
+                            style="color: var(--ink-black);">
                         Очистить выполненные
                     </button>
                 </div>
             </div>
         </div>
     </div>
-    <script type="module" src="js/main.js"></script>
-</body>
 
+    <script type="module" src="js/main.js"></script>
+    <script>
+        (function() {
+            console.log('Оформление обновлено: Ink Black, Lobster Pink, Rosy Taupe, Silver');
+        })();
+    </script>
+</body>
 </html>

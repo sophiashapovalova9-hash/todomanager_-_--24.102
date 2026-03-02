@@ -145,34 +145,34 @@ function renderTasks() {
     taskList.innerHTML = "";
 
     const priorityColors = {
-        high: "bg-red-600",
-        medium: "bg-amber-500",
-        low: "bg-emerald-600",
+        high: "bg-[#EB5160]",      // Lobster Pink
+        medium: "bg-[#B7999C]",    // Rosy Taupe
+        low: "bg-[#AAAAAA]",       // Silver
     };
 
     filteredTasks.forEach((task) => {
         const li = document.createElement("li");
         li.dataset.id = task.id;
         li.className =
-            "group flex rounded-2xl overflow-hidden bg-zinc-800 hover:bg-zinc-700 border border-zinc-700/50 transition-all cursor-pointer";
+            "group flex rounded-2xl overflow-hidden bg-white hover:bg-gray-50 border border-[#B7999C]/30 transition-all cursor-pointer";
 
-        const priorityClass = priorityColors[task.priority] || "bg-zinc-600";
+        const priorityClass = priorityColors[task.priority] || "bg-[#AAAAAA]";
 
         li.innerHTML = `
             <div class="w-2 flex-shrink-0 ${priorityClass}"></div>
 
             <div class="flex-1 flex items-center gap-4 px-5 py-5">
                 <input type="checkbox"
-                    class="w-6 h-6 accent-emerald-500 cursor-pointer"
+                    class="w-6 h-6 accent-[#EB5160] cursor-pointer"
                     ${task.completed ? "checked" : ""}>
 
                 <div class="flex-1">
-                    <span class="task-text text-lg ${task.completed ? "task-completed" : ""}">
+                    <span class="task-text text-lg text-[#071013] ${task.completed ? "task-completed" : ""}">
                         ${task.text}
                     </span>
                 </div>
 
-                <button class="delete-btn text-red-400 hover:text-red-500
+                <button class="delete-btn text-[#EB5160] hover:text-[#d43f4e]
                     opacity-0 group-hover:opacity-100 transition pointer-events-auto">
                     <i class="fas fa-trash text-xl"></i>
                 </button>
@@ -199,8 +199,8 @@ function startPriorityEdit(task, li, taskTextElement) {
 
     const select = document.createElement("select");
     select.className =
-        "ml-3 bg-zinc-800 border border-zinc-600 rounded px-3 py-1.5 text-base text-zinc-100 " +
-        "focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/30 " +
+        "ml-3 bg-white border border-[#B7999C] rounded px-3 py-1.5 text-base text-[#071013] " +
+        "focus:outline-none focus:border-[#EB5160] focus:ring-2 focus:ring-[#EB5160]/30 " +
         "min-w-[110px] shadow-sm";
 
     ["low", "medium", "high"].forEach((p) => {
